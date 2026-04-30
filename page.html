@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Página no encontrada | Chatwoot Style</title>
+    <style>
+        :root {
+            --primary-color: #1f93ff;
+            --dark-blue: #152033;
+            --text-gray: #4a5568;
+            --bg-light: #f8fafc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: var(--dark-blue);
+        }
+
+        .container {
+            text-align: center;
+            padding: 2rem;
+            z-index: 10;
+            max-width: 600px;
+        }
+
+        /* Animación de Burbujas de Fondo */
+        .background-blobs {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        .blob {
+            position: absolute;
+            background: white;
+            border-radius: 20px;
+            padding: 15px 25px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            font-size: 0.9rem;
+            color: #cbd5e0;
+            animation: float 6s infinite ease-in-out;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+
+        /* Estilo del contenido */
+        h1 {
+            font-size: 8rem;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary-color), #5850ec);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            color: var(--text-gray);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(31, 147, 255, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(31, 147, 255, 0.5);
+            background-color: #1a7fde;
+        }
+
+        /* Responsivo */
+        @media (max-width: 480px) {
+            h1 { font-size: 5rem; }
+            h2 { font-size: 1.4rem; }
+            .blob { display: none; } /* Quitamos decoraciones en móvil muy pequeño */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background-blobs" id="blobs">
+        <!-- Generado por JS -->
+    </div>
+
+    <div class="container">
+        <h1 id="error-code">404</h1>
+        <h2>¡Vaya! Mensaje extraviado</h2>
+        <p>Parece que el hilo de esta conversación se ha cortado. La página que buscas no existe o ha sido movida a otra bandeja de entrada.</p>
+        <a href="/" class="btn">Volver al Dashboard</a>
+    </div>
+
+    <script>
+        // Añadir burbujas decorativas aleatorias
+        const blobContainer = document.getElementById('blobs');
+        const messages = ["¿Hola?", "404", "Empty...", "Wait", "Lost"];
+        
+        for (let i = 0; i < 8; i++) {
+            const blob = document.createElement('div');
+            blob.className = 'blob';
+            blob.innerText = messages[Math.floor(Math.random() * messages.length)];
+            
+            // Posiciones aleatorias
+            blob.style.top = Math.random() * 80 + 10 + '%';
+            blob.style.left = Math.random() * 80 + 10 + '%';
+            
+            // Retraso de animación aleatorio
+            blob.style.animationDelay = Math.random() * 5 + 's';
+            blob.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            
+            blobContainer.appendChild(blob);
+        }
+
+        // Efecto sutil de movimiento con el mouse para el H1
+        document.addEventListener('mousemove', (e) => {
+            const x = (window.innerWidth / 2 - e.pageX) / 50;
+            const y = (window.innerHeight / 2 - e.pageY) / 50;
+            document.getElementById('error-code').style.transform = `translateX(${x}px) translateY(${y}px)`;
+        });
+    </script>
+</body>
+</html>
